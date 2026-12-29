@@ -67,7 +67,7 @@ io.on('connection', (socket) => {
     };
     
     // Broadcast to the chat room
-    io.emit('new_message', { chatId, message });
+    socket.broadcast.emit('new_message', { chatId, message });
   });
 
   socket.on('typing', ({ chatId, username, isTyping }) => {
